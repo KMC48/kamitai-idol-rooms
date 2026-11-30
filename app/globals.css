@@ -121,10 +121,6 @@ h1, h2, p { margin: 0; }
 .footer { display: flex; justify-content: space-between; gap: 10px; padding: 1px 3px; color: #a0aec5; font-size: .75rem; letter-spacing: .035em; }
 .footer span { display: inline-flex; align-items: center; gap: 6px; }
 .stage-open { overflow: hidden; }
-.room-pane.expanded { position: fixed; inset: 0; z-index: 10; border: 0; border-radius: 0; display: flex; flex-direction: column; }
-.expanded .scene { flex: 1; height: auto; }
-.expanded .expression-deck { width: 100%; padding: 11px max(18px, calc((100vw - 750px)/2)); }
-.expanded .subtitles { font-size: 1.05rem; }
 .profile-dialog { border: 1px solid #627692; border-radius: 18px; padding: 0; width: min(440px, 92vw); max-height: 90dvh; color: var(--text); background: #182439; box-shadow: 0 25px 90px #0008; overflow: auto; }
 .profile-dialog::backdrop { background: #060c19c7; backdrop-filter: blur(5px); }
 .profile-cover { height: 100px; background-size: cover; background-position: 50% 35%; position: relative; border-bottom: 1px solid #647490; }
@@ -195,9 +191,7 @@ h1, h2, p { margin: 0; }
   .chat-pane { height: auto; min-height: 0; }
   .chat-scroll { min-height: 40px; }
   .chat-head { padding-block: 10px; }
-  .stage-open .scene { height: auto; }
 }
-@media (max-height: 480px) and (orientation: landscape) { .expanded .scene { min-height: 150px; } .expanded .expression-deck { padding-block: 4px; } .expanded .deck-heading { margin-bottom: 3px; } .expanded .mood { min-height: 38px; flex-direction: row; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; } }
 
 .room-navigation { display:flex; align-items:center; gap:8px; }
@@ -260,4 +254,111 @@ h1, h2, p { margin: 0; }
 @media (max-width:410px) {
   .room-navigation button.profile-link { width:34px; padding-inline:0; }
   .room-navigation button.profile-link span { display:none; }
+}
+
+.stage-leading { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.stage-leading .look-controls { margin: 0; }
+.stage-leading .look-short { display: none; }
+.room-display-menu { position: relative; font-size: 14px; }
+.room-display-trigger, .stage-screen {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 0 12px; border: 1px solid #a9bfd5a6; border-radius: 12px;
+  color: var(--text); background: #101b30ef; white-space: nowrap;
+}
+.room-display-trigger[aria-expanded=true], .stage-screen[aria-pressed=true] { background: #294557; border-color: var(--cyan); }
+.room-display-popup {
+  position: absolute; z-index: 5; top: calc(100% + 6px); left: 0;
+  display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px);
+  padding: 10px; border: 1px solid #637892; border-radius: 10px; background: #172338;
+  box-shadow: 0 6px 20px #080d1a66;
+}
+.room-display-popup label { display: flex; align-items: center; gap: 8px; min-height: 38px; padding-inline: 4px; cursor: pointer; }
+.room-display-popup input { margin: 0; width: 16px; height: 16px; accent-color: var(--cyan); }
+.room-display-popup button { min-height: 38px; padding: 5px 10px; border: 1px solid #637892; border-radius: 7px; background: var(--panel-light); }
+.room-display-popup small { color: #c3cfdf; font-size: 12px; }
+
+.room-pane.expanded {
+  --room-edge: clamp(12px, 1.6vw, 24px);
+  --room-left: max(var(--room-edge), env(safe-area-inset-left));
+  --room-right: max(var(--room-edge), env(safe-area-inset-right));
+  --room-floor: max(12px, env(safe-area-inset-bottom));
+  --room-top: max(12px, env(safe-area-inset-top));
+  position: fixed; z-index: 30; inset: var(--room-visible-top, 0px) 0 auto;
+  width: 100%; height: 100vh; height: var(--room-visible-height, 100dvh);
+  padding: 0; margin: 0; border: 0; border-radius: 0; overflow: hidden; container-type: size;
+}
+.expanded .scene { height: 100%; min-height: 0; }
+.expanded .stage-bar { top: var(--room-top); left: var(--room-left); right: var(--room-right); align-items: center; z-index: 5; }
+.expanded .stage-tools { align-items: center; }
+.expanded .glass-btn, .expanded .stage-screen { min-height: 38px; }
+.expanded .stage-screen, .expanded .stage-voice { width: auto; font-size: 14px; }
+.expanded .stage-voice { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 10px; white-space: nowrap; }
+.expanded .stage-screen svg { width: 15px; height: 15px; }
+.expanded .voice-note, .expanded .screen-status {
+  position: absolute; z-index: 4; top: calc(var(--room-top) + 45px); right: calc(var(--room-right) + 86px);
+  max-width: min(420px, calc(100% - var(--room-left) - var(--room-right) - 90px));
+  padding: 7px 10px; border: 1px solid #637892; border-radius: 8px; color: var(--text); background: #142136f5; font-size: 14px;
+}
+.expanded .lower-third {
+  inset: auto auto max(108px, calc(var(--room-floor) + 75px)) 50%; transform: translateX(-50%);
+  width: min(650px, calc(100% - var(--room-left) - var(--room-right)));
+}
+.expanded .stage-title { width: fit-content; margin: 0 0 9px; }
+.expanded .subtitles { font-size: 1.05rem; border: 1px solid #8597b466; border-radius: 12px; background: #0b162be6; }
+.focus-controls {
+  position: absolute; z-index: 3; top: calc(var(--room-top) + 49px); right: var(--room-right);
+  display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+  width: max-content; max-height: calc(100% - var(--room-top) - 160px);
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px;
+  background: #101b30ed; border: 1px solid #90a3bb8c; border-radius: 10px;
+  box-shadow: 0 6px 20px #04081444;
+}
+.focus-controls button {
+  display: flex; flex: none; align-items: center; justify-content: center;
+  min-height: 36px; padding: 5px 12px; border: 1px solid #55657a; border-radius: 6px;
+  background: var(--panel-light); color: var(--text); font-size: 14px; white-space: nowrap;
+}
+.focus-controls button:hover, .room-display-popup button:hover, .room-display-trigger:hover, .stage-screen:hover { background: #2c405a; }
+.focus-controls button[aria-pressed=true] { background: #294557; color: #fff; border-color: var(--cyan); }
+.room-kanon .focus-controls button[aria-pressed=true] { background: #49364a; }
+.focus-controls button:focus-visible { outline-offset: -3px; }
+.focus-chat-form {
+  position: absolute; z-index: 4; bottom: var(--room-floor); left: 50%; transform: translateX(-50%);
+  width: min(650px, calc(100% - var(--room-left) - var(--room-right))); margin: 0;
+  box-shadow: 0 4px 18px #04081450;
+}
+.room-visual-only .scene > :not(.avatar-host) { display: none; }
+.room-visual-return { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; }
+.room-visual-return:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 620px) {
+  .expanded .stage-voice { width: 36px; padding-inline: 0; }
+  .expanded .voice-label { display: none; }
+}
+@media (max-width: 550px) {
+  .stage-leading, .expanded .stage-tools { gap: 4px; }
+  .room-display-trigger, .expanded .stage-screen { padding-inline: 8px; }
+  .room-display-menu { position: static; }
+  .room-display-popup { left: 0; }
+  .stage-leading .look-short { display: inline; }
+  .stage-leading .look-long { display: none; }
+  .stage-leading .look-controls button { padding-inline: 7px; font-size: .78rem; }
+  .focus-controls { padding: 4px; gap: 3px; }
+  .focus-controls button { min-height: 33px; padding: 4px 7px; }
+  .expanded .subtitles { font-size: .91rem; }
+}
+@media (max-width: 420px) {
+  .expanded .stage-screen { min-width: 36px; }
+  .expanded .screen-label { display: none; }
+}
+@media (max-width: 380px) {
+  .expanded .stage-bar { left: max(5px, env(safe-area-inset-left)); right: max(5px, env(safe-area-inset-right)); }
+  .expanded .room-display-trigger { padding-inline: 6px; font-size: 12px; }
+  .expanded .stage-voice, .expanded .stage-screen, .expanded .stage-expand { width: 30px; min-width: 30px; padding-inline: 0; }
+}
+@container (max-height: 540px) {
+  .expanded .stage-title { display: none; }
+  .expanded .lower-third { bottom: calc(var(--room-floor) + 58px); max-height: 25%; overflow: auto; pointer-events: auto; }
+  .expanded .subtitles { min-height: 0; padding: 6px 12px; font-size: 14px; line-height: 1.45; }
+  .focus-controls { max-height: calc(100% - var(--room-top) - 140px - 25%); min-height: 40px; }
 }
