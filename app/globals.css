@@ -134,6 +134,10 @@ h1, h2, p { margin: 0; }
 .profile-facts dt { color: #a9b9d1; }
 .profile-facts dd { margin: 0; overflow-wrap: anywhere; }
 .profile-footnote, .profile-status { font-size: .8rem; line-height: 1.65; color: #bdcadd; }
+.profile-voice { margin: 14px 0 4px; padding: 8px 12px; border: 1px solid #394964; border-radius: 8px; }
+.profile-voice legend { padding: 0 4px; color: var(--text); font-size: .85rem; }
+.profile-voice p { margin: 2px 0; color: #bdcadd; font-size: .78rem; line-height: 1.6; }
+.profile-voice button { padding: 6px 10px; margin: 5px 0; border-radius: 6px; background: #26334a; color: var(--text); border: 1px solid #65768b; font-size: .8rem; }
 .reset-button, .reset-confirm button { background: #26334a; border: 1px solid #53627a; padding: 6px 10px; border-radius: 7px; font-size: .8rem; margin: 10px 6px 0 0; }
 .reset-confirm p { margin: 12px 0 0; font-size: .85rem; }
 .profile-status { color: var(--cyan); display: flex; gap: 4px; align-items: center; margin-top: 7px; }
