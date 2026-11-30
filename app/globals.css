@@ -211,7 +211,7 @@ h1, h2, p { margin: 0; }
 .idol-picture { position:relative; display:grid; place-items:center; isolation:isolate; overflow:hidden; height:222px; background-color:#bfcee8; background-size:cover; background-position:center 44%; }
 .idol-circle { width:174px; aspect-ratio:1; border-radius:50%; position:relative; background:linear-gradient(155deg,#f2effa,#bdccea); border:4px solid #fffffff2; box-shadow:0 4px 16px #25364c38,0 0 0 7px #ffffff3b; overflow:hidden; }
 .idol-circle img { display:block; width:100%; height:100%; object-fit:cover; }
-.idol-caption { display:grid; justify-items:center; gap:2px; padding:18px 25px 17px; text-align:center; }
+.idol-caption { display:grid; justify-items:center; align-content:start; flex:1; gap:2px; padding:18px 25px 17px; text-align:center; }
 .idol-reading { font-size:.68rem; letter-spacing:.18em; color:#676b82; }
 .idol-caption strong { font:650 1.85rem/1.32 "Yu Mincho","Hiragino Mincho ProN",serif; letter-spacing:.075em; }
 .idol-quote { margin-top:7px; color:#565a73; font-size:.85rem; line-height:1.7; text-wrap:balance; }
@@ -231,17 +231,23 @@ h1, h2, p { margin: 0; }
 
 .room-kanon { --cyan:#f4c4df; }
 .room-kanon .brand-whale { border-radius:50%; background:#f2d8e4; border-color:#e4bacd; }
-.room-navigation .profile-link,.room-kanon .brand-words > span { white-space:nowrap; }
+.room-navigation .profile-link, :is(.room-kanon, .room-iroha) .brand-words > span { white-space:nowrap; }
 .room-kanon .chat-symbol { color:#f4c4df; background:#3d3146; }
-.room-kanon .stage-title, .room-kanon .roman-name { text-shadow:0 1px 5px #171128,0 1px 13px #171128; }
+:is(.room-kanon, .room-iroha) :is(.stage-title, .roman-name) { text-shadow:0 1px 5px #171128,0 1px 13px #171128; }
 .room-kanon .mood[aria-pressed=true] { background:#49364a; border-color:#dfaeca; color:#ffecf6; }
+.room-iroha { --cyan:#f8df83; }
+.room-iroha .brand-whale { border-radius:50%; background:#fcf3d4; border-color:#dfcc90; }
+.room-iroha .chat-symbol { background:#403b30; }
+.room-iroha .mood[aria-pressed=true], .room-iroha .focus-controls button[aria-pressed=true] { background:#494230; border-color:#e7ca75; color:#fff2c7; }
+.room-iroha .mood[aria-pressed=true] svg { color:#ffeaa7; }
 .look-controls { display:flex; width:max-content; max-width:100%; padding:3px; border:1px solid #766880; background:#151c31; border-radius:11px; margin-bottom:12px; }
 .look-controls button { min-height:33px; padding:4px 16px; border:0; border-radius:8px; font-size:.82rem; font-weight:650; background:transparent; color:#dfd3e4; }
 .look-controls button[aria-pressed=true] { background:#eed1e0; color:#372236; }
+.room-iroha .look-controls button[aria-pressed=true] { background:#f5df97; color:#3d3221; }
 @media (max-width:720px) {
   .look-controls { margin-bottom:7px; }
   .look-controls button { min-height:29px; padding-inline:12px; }
-  .room-kanon .brand-words > span { font-size:1.35rem; }
+  :is(.room-kanon, .room-iroha) .brand-words > span { font-size:1.35rem; }
   .idol-grid:has(.idol-card:nth-child(2)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-card { width:100%; border-radius:15px; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-picture { height:clamp(112px,31vw,175px); }
