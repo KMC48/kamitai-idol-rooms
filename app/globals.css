@@ -206,6 +206,10 @@ h1, h2, p { margin: 0; }
 .directory-heading h1 { font-size:clamp(1.7rem,3.1vw,2.55rem); line-height:1.35; letter-spacing:.08em; }
 .directory-heading p { color:#5b6078; margin-top:7px; font-size:clamp(.79rem,1.25vw,.95rem); line-height:1.7; }
 .idol-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; }
+@media (min-width:1000px) {
+  .idol-grid:has(.idol-card:nth-child(4)) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .idol-grid:has(.idol-card:nth-child(4)) .idol-card { width:100%; }
+}
 .idol-card { display:flex; flex-direction:column; width:min(330px,100%); background:#fff; border:1px solid #d5d9e6; border-radius:22px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 14px 40px #27345412; transition:transform .18s,box-shadow .18s,border-color .18s; }
 .idol-card:hover { transform:translateY(-3px); box-shadow:0 19px 40px #27345421; border-color:#939ac2; }
 .idol-picture { position:relative; display:grid; place-items:center; isolation:isolate; overflow:hidden; height:222px; background-color:#bfcee8; background-size:cover; background-position:center 44%; }
@@ -231,9 +235,9 @@ h1, h2, p { margin: 0; }
 
 .room-kanon { --cyan:#f4c4df; }
 .room-kanon .brand-whale { border-radius:50%; background:#f2d8e4; border-color:#e4bacd; }
-.room-navigation .profile-link, :is(.room-kanon, .room-iroha) .brand-words > span { white-space:nowrap; }
+.room-navigation .profile-link, :is(.room-kanon, .room-iroha, .room-rena) .brand-words > span { white-space:nowrap; }
 .room-kanon .chat-symbol { color:#f4c4df; background:#3d3146; }
-:is(.room-kanon, .room-iroha) :is(.stage-title, .roman-name) { text-shadow:0 1px 5px #171128,0 1px 13px #171128; }
+:is(.room-kanon, .room-iroha, .room-rena) :is(.stage-title, .roman-name) { text-shadow:0 1px 5px #171128,0 1px 13px #171128; }
 .room-kanon .mood[aria-pressed=true] { background:#49364a; border-color:#dfaeca; color:#ffecf6; }
 .room-iroha { --cyan:#f8df83; }
 .room-iroha .brand-whale { border-radius:50%; background:#fcf3d4; border-color:#dfcc90; }
@@ -244,17 +248,22 @@ h1, h2, p { margin: 0; }
 .look-controls button { min-height:33px; padding:4px 16px; border:0; border-radius:8px; font-size:.82rem; font-weight:650; background:transparent; color:#dfd3e4; }
 .look-controls button[aria-pressed=true] { background:#eed1e0; color:#372236; }
 .room-iroha .look-controls button[aria-pressed=true] { background:#f5df97; color:#3d3221; }
-/* Keep Iroha's greeting hand visible to the left of her name on small stages. */
+.room-rena { --cyan:#dcc3ff; }
+.room-rena .brand-whale { border-radius:50%; background:#ded4e9; border-color:#ba9ad8; }
+.room-rena .chat-symbol { background:#392b49; }
+.room-rena :is(.mood, .focus-controls button)[aria-pressed=true] { background:#483253; border-color:#ba98db; color:#f7eaff; }
+.room-rena .mood[aria-pressed=true] svg { color:#dcbbff; }
+/* Keep the raised hand clear of the name on small stages. */
 @media (max-width:1000px) {
-  .room-iroha .room-pane:not(.expanded) .stage-title { width:fit-content; margin-left:auto; text-align:right; }
+  :is(.room-iroha, .room-rena) .room-pane:not(.expanded) .stage-title { width:fit-content; margin-left:auto; text-align:right; }
 }
 @media (max-width:720px) {
-  .room-iroha .room-pane:not(.expanded) .stage-title { border-left:0; border-right:2px solid #b3e5f4; background:linear-gradient(270deg,#101c38ae,transparent); }
+  :is(.room-iroha, .room-rena) .room-pane:not(.expanded) .stage-title { border-left:0; border-right:2px solid #b3e5f4; background:linear-gradient(270deg,#101c38ae,transparent); }
 }
 @media (max-width:720px) {
   .look-controls { margin-bottom:7px; }
   .look-controls button { min-height:29px; padding-inline:12px; }
-  :is(.room-kanon, .room-iroha) .brand-words > span { font-size:1.35rem; }
+  :is(.room-kanon, .room-iroha, .room-rena) .brand-words > span { font-size:1.35rem; }
   .idol-grid:has(.idol-card:nth-child(2)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-card { width:100%; border-radius:15px; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-picture { height:clamp(112px,31vw,175px); }
