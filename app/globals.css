@@ -244,6 +244,13 @@ h1, h2, p { margin: 0; }
 .look-controls button { min-height:33px; padding:4px 16px; border:0; border-radius:8px; font-size:.82rem; font-weight:650; background:transparent; color:#dfd3e4; }
 .look-controls button[aria-pressed=true] { background:#eed1e0; color:#372236; }
 .room-iroha .look-controls button[aria-pressed=true] { background:#f5df97; color:#3d3221; }
+/* Keep Iroha's greeting hand visible to the left of her name on small stages. */
+@media (max-width:1000px) {
+  .room-iroha .room-pane:not(.expanded) .stage-title { width:fit-content; margin-left:auto; text-align:right; }
+}
+@media (max-width:720px) {
+  .room-iroha .room-pane:not(.expanded) .stage-title { border-left:0; border-right:2px solid #b3e5f4; background:linear-gradient(270deg,#101c38ae,transparent); }
+}
 @media (max-width:720px) {
   .look-controls { margin-bottom:7px; }
   .look-controls button { min-height:29px; padding-inline:12px; }
