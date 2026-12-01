@@ -295,6 +295,17 @@ h1, h2, p { margin: 0; }
 .room-rena .chat-symbol { background:#392b49; }
 .room-rena :is(.mood, .focus-controls button)[aria-pressed=true] { background:#483253; border-color:#ba98db; color:#f7eaff; }
 .room-rena .mood[aria-pressed=true] svg { color:#dcbbff; }
+.room-yua { --cyan: #ffc6d2; }
+.room-yua .brand-whale { border-radius: 50%; background: #fae1dc; border-color: #edbec6; }
+.room-yua .chat-symbol { background: #48333e; }
+.room-yua :is(.mood, .focus-controls button)[aria-pressed=true] { background: #503342; border-color: #e1a7b4; color: #fff0f3; }
+.room-yua .mood[aria-pressed=true] svg { color: #ffd1da; }
+.room-hina { --cyan: #ffb4ba; }
+.room-hina .brand-whale { border-radius: 50%; background: #ffebea; border-color: #e7adaf; }
+.room-hina .chat-symbol { background: #482f3c; }
+.room-hina :is(.mood, .focus-controls button)[aria-pressed=true] { background: #51313d; border-color: #e99da8; color: #ffedf0; }
+.room-hina .mood[aria-pressed=true] svg { color: #ffc5cc; }
+.room-hina .look-controls button[aria-pressed=true] { background: #ffd1d2; color: #42242a; }
 /* Keep the raised hand clear of the name on small stages. */
 @media (max-width:1000px) {
   :is(.room-iroha, .room-rena) .room-pane:not(.expanded) .stage-title { width:fit-content; margin-left:auto; text-align:right; }
@@ -337,6 +348,12 @@ h1, h2, p { margin: 0; }
   box-shadow: 0 6px 20px #080d1a66;
 }
 .room-display-popup label { display: flex; align-items: center; gap: 8px; min-height: 38px; padding-inline: 4px; cursor: pointer; }
+.background-setting { display: flex; align-items: center; gap: 12px; }
+.background-setting select {
+  flex: 1; min-height: 38px; padding: 4px 8px; border: 1px solid #637892; border-radius: 7px;
+  font: inherit; color: var(--text); background: var(--panel-light); cursor: pointer;
+}
+.background-setting select:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .room-display-popup input { margin: 0; width: 16px; height: 16px; accent-color: var(--cyan); }
 .room-display-popup button { min-height: 38px; padding: 5px 10px; border: 1px solid #637892; border-radius: 7px; background: var(--panel-light); }
 .room-display-popup small { color: #c3cfdf; font-size: 12px; }

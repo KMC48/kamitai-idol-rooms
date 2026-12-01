@@ -105,11 +105,12 @@ function* phrases(text) {
 async function speak({ id, text, look }, { model, styles, profiles }) {
   if (!Object.hasOwn(styles, id) || typeof text !== "string" || !text.trim() || text.length > 1200)
     throw Error("読み上げる台詞を確認できませんでした。");
-  const privateMode = look === "private" && (id === "kanon" || id === "iroha" || id === "aika");
+  const privateMode = look === "private" && ["kanon", "iroha", "aika", "hina"].includes(id);
   let speed = profiles.presets[id][1] * (privateMode ? .967 : 1);
   if (/おやすみ|おつかれ|ゆっくり|待ってね/u.test(text)) speed *= .97;
   const parts = [];
-  let line = reading(text, profiles.readings);
+  const spoken = id === "yua" ? text.replace(/。?笑$/u, "。") : text;
+  let line = reading(spoken, profiles.readings);
   if (!line) throw Error("読み上げる文字がありません。");
   if (!/[。!?]$/u.test(line)) line += "。";
   const gap = Math.round(model.sampleRate * .12);
