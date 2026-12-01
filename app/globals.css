@@ -432,7 +432,14 @@ h1, h2, p { margin: 0; }
 .room-aika .brand-whale { border-radius: 50%; background: #e0f0f6; }
 .room-aika .brand-words > span { white-space: nowrap; }
 .room-aika .look-controls button[aria-pressed=true] { background: #c8e9f4; color: #203943; }
-.room-aika .expression-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.appearance-controls { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 12px; }
+.appearance-controls .look-controls { margin: 0; }
+.wardrobe-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.focus-wardrobe { position: absolute; z-index: 3; left: var(--room-left); top: calc(var(--room-top) + 49px); margin: 0; }
+@media (max-width: 550px) {
+  .appearance-controls { margin-bottom: 8px; }
+  .wardrobe-controls button { padding-inline: 8px; }
+}
 .illustrated-stage { container-type: size; }
 .illustrated-stage img {
   position: absolute; top: 2%; left: 50%; transform: translateX(-50%);
