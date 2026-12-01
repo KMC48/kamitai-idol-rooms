@@ -202,9 +202,6 @@ h1, h2, p { margin: 0; }
 .room-return { text-decoration:none; white-space:nowrap; }
 .room-return:focus-visible, .idol-card:focus-visible { outline:3px solid #7d77c5; outline-offset:4px; }
 .directory { color-scheme:light; min-height:100svh; color:#24263e; background:radial-gradient(ellipse at 18% 5%,#e3eaf977,transparent 48%),radial-gradient(ellipse at 82% 67%,#eae2f399,transparent 52%),#f8f8fd; }
-.directory-bar { border-bottom:1px solid #dcdeea; background:#ffffff9e; }
-.directory-mast { max-width:1120px; height:62px; margin:auto; padding:0 24px; display:flex; align-items:center; gap:10px; font-size:.85rem; font-weight:650; letter-spacing:.08em; color:#47485f; }
-.project-mark { display:grid; place-items:center; width:31px; height:31px; border-radius:9px; color:white; background:#575d82; }
 .directory-main { width:min(1240px,calc(100% - 36px)); margin:auto; padding:clamp(30px,6.5vh,64px) 0 48px; }
 .directory-heading { text-align:center; margin:0 auto clamp(22px,3.5vh,38px); }
 .directory-heading h1 { font-size:clamp(1.7rem,3.1vw,2.55rem); line-height:1.35; letter-spacing:.08em; }
@@ -226,7 +223,6 @@ h1, h2, p { margin: 0; }
 .idol-enter { display:flex; justify-content:center; align-items:center; gap:10px; align-self:stretch; margin:0 21px 20px; padding:11px 15px; border-radius:12px; color:white; background:#444d71; font-size:.9rem; letter-spacing:.045em; font-weight:650; }
 .idol-card:hover .idol-enter { background:#343d63; }
 @media (max-width:720px) {
-  .directory-mast { height:51px; padding-inline:17px; font-size:.77rem; }
   .directory-main { padding-top:30px; }
   .idol-card { width:min(315px,100%); }
   .idol-picture { height:200px; }
@@ -236,6 +232,44 @@ h1, h2, p { margin: 0; }
 }
 @media (max-width:370px) { .room-navigation .profile-link span { font-size:.7rem; } }
 @media (prefers-reduced-motion:reduce) { .idol-card:hover { transform:none; } }
+
+.diagnosis-promo {
+  margin-top: clamp(32px, 5vw, 64px);
+  padding: clamp(22px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(22px, 5vw, 72px);
+  border: 1px solid #dad7e6;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #fff 14%, #fdf9fd 55%, #ece9f8);
+}
+.diagnosis-copy h2 { color: #343049; font-size: clamp(1.85rem, 3.3vw, 2.8rem); line-height: 1.25; }
+.diagnosis-subtitle { margin-top: 4px; color: #64567b; font-size: clamp(.94rem, 1.6vw, 1.22rem); font-weight: 600; }
+.diagnosis-description { color: #55576d; margin-top: 20px; max-width: 28em; line-height: 1.85; }
+.diagnosis-stores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 23px; }
+.diagnosis-store {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 52px; padding: 8px 16px; border-radius: 12px;
+  background: #292a43; color: white; text-decoration: none;
+}
+.diagnosis-store:hover { background: #40405c; }
+.diagnosis-store span { display: grid; gap: 2px; }
+.diagnosis-store small { color: #e0e1ed; font-size: .68rem; }
+.diagnosis-store strong { font-size: 1.04rem; line-height: 1.15; }
+.diagnosis-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); width: 100%; max-width: 420px; justify-self: center; }
+.diagnosis-screens figure { margin: 0; min-width: 0; text-align: center; }
+.diagnosis-screens a { display: block; border-radius: 10px; cursor: zoom-in; }
+.diagnosis-screens img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 20px #2e254725; }
+.diagnosis-screens figcaption { margin-top: 9px; font-size: .8rem; color: #5d5871; font-weight: 600; }
+.diagnosis-store:focus-visible, .diagnosis-screens a:focus-visible { outline: 3px solid #7464ab; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .diagnosis-promo { grid-template-columns: 1fr; padding: clamp(16px, 5vw, 28px); }
+  .diagnosis-description { margin-top: 13px; font-size: .92rem; }
+  .diagnosis-stores { margin-top: 16px; }
+  .diagnosis-store { flex: 1 1 auto; }
+  .diagnosis-screens { max-width: 380px; }
+}
 
 .room-kanon { --cyan:#f4c4df; }
 .room-kanon .brand-whale { border-radius:50%; background:#f2d8e4; border-color:#e4bacd; }
@@ -389,106 +423,17 @@ h1, h2, p { margin: 0; }
   .focus-controls { max-height: calc(100% - var(--room-top) - 140px - 25%); min-height: 40px; }
 }
 
-/* 氷咲あいか — illustrated room */
-.aika-room {
-  color-scheme: light;
-  color: #233942;
-  background: #e1eef5;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 340px;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+/* The four registered portraits share one camera for each framing. */
+.room-aika { --cyan: #c8edfd; }
+.room-aika .brand-whale { border-radius: 50%; background: #e0f0f6; }
+.room-aika .brand-words > span { white-space: nowrap; }
+.room-aika .look-controls button[aria-pressed=true] { background: #c8e9f4; color: #203943; }
+.room-aika .expression-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.illustrated-stage { container-type: size; }
+.illustrated-stage img {
+  position: absolute; top: 2%; left: 50%; transform: translateX(-50%);
+  height: min(193%, 235cqw); width: auto; max-width: none;
 }
-.aika-header, .aika-controls {
-  background: #f9fcfd;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.aika-header {
-  justify-content: space-between;
-  padding: max(12px, env(safe-area-inset-top)) max(16px, calc((100vw - 1120px) / 2)) 12px;
-  border-bottom: 1px solid #c5d6df;
-}
-.aika-header h1 { font-size: clamp(1.16rem, 2.2vw, 1.65rem); white-space: nowrap; line-height: 1.3; }
-.aika-header nav { display: flex; gap: 8px; align-items: center; }
-.aika-room button, .aika-room .room-return {
-  color: #284b5a;
-  background: #f5fafc;
-  border: 1px solid #a9c1cd;
-  border-radius: 10px;
-  padding: 7px 13px;
-  min-height: 36px;
-  font-size: .85rem;
-}
-.aika-header button, .aika-room .room-return, .aika-composer button {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.aika-room button[aria-expanded="true"], .aika-room .aika-composer button {
-  color: #fff; background: #315968; border-color: #315968;
-}
-.aika-room button:focus-visible, .aika-room a:focus-visible, .aika-room input:focus-visible {
-  outline: 3px solid #21789b; outline-offset: 2px;
-}
-.aika-stage {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  padding: clamp(5px, 1.1vh, 13px) max(8px, calc((100vw - 1120px) / 2));
-  background: radial-gradient(ellipse at 50% 30%, #f8fcfd, #e0edf4 62%, #c8dde8);
-}
-.aika-portrait { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.aika-stage.aika-chat-open { grid-template-columns: minmax(0, 1fr) minmax(290px, 360px); gap: 12px; }
-.aika-talk {
-  display: flex; flex-direction: column; min-width: 0; min-height: 0; align-self: center;
-  height: min(100%, 560px); overflow: hidden; border-radius: 18px;
-  background: #fbfdfe; border: 1px solid #b9ced9; box-shadow: 0 12px 34px #28455a12;
-}
-.aika-talk[hidden] { display: none; }
-.aika-talk-heading { display: flex; align-items: center; justify-content: space-between; padding: 8px 13px; border-bottom: 1px solid #d6e3e9; }
-.aika-talk-heading h2 { font-size: 1rem; }
-.aika-talk-heading button { min-height: 30px; font-size: .75rem; padding: 3px 9px; }
-.aika-log { min-height: 0; flex: 1; overflow-y: auto; padding: 8px 12px; overscroll-behavior: contain; }
-.aika-log p { width: fit-content; margin: 5px 24px 5px 0; padding: 8px 12px; border-radius: 12px; background: #e4eff5; font-size: .86rem; line-height: 1.65; overflow-wrap: anywhere; }
-.aika-log .aika-visitor { margin: 5px 0 5px auto; background: #f1ede6; }
-.aika-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.aika-prompts { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px; }
-.aika-prompts button { min-height: 29px; font-size: .73rem; padding: 4px 8px; }
-.aika-composer { display: flex; min-width: 0; gap: 6px; padding: 8px; }
-.aika-composer input { min-width: 0; flex: 1; padding: 8px; border: 1px solid #a9c1cd; background: #fff; color: #233942; border-radius: 9px; }
-.aika-room .aika-composer button:disabled { opacity: .55; }
-.aika-controls { align-items: flex-end; justify-content: center; gap: clamp(12px, 3vw, 38px); padding: 8px max(8px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); border-top: 1px solid #c5d6df; }
-.aika-options { padding: 0; margin: 0; border: 0; min-width: 0; }
-.aika-options legend { padding: 0; margin: 0 0 3px 3px; color: #496370; font-size: .7rem; font-weight: 600; }
-.aika-segment { display: flex; gap: 2px; padding: 3px; background: #e7eff3; border: 1px solid #c8dbe4; border-radius: 12px; }
-.aika-segment label { position: relative; flex: 1 0 auto; }
-.aika-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.aika-segment span { display: grid; place-items: center; min-height: 42px; min-width: 60px; padding: 3px clamp(9px, 2vw, 26px); border-radius: 8px; color: #405a66; font-size: .86rem; font-weight: 600; white-space: nowrap; }
-.aika-segment input:checked + span { color: #fff; background: #315968; }
-.aika-segment input:focus-visible + span { outline: 3px solid #21789b; outline-offset: 2px; }
-@media (max-width: 680px) and (min-height: 490px) {
-  .aika-stage.aika-chat-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(175px, 44%); gap: 5px; }
-  .aika-talk { align-self: stretch; height: auto; }
-}
-@media (max-width: 440px) {
-  .aika-header { padding: max(8px, env(safe-area-inset-top)) 8px 8px; gap: 4px; }
-  .aika-header nav { gap: 4px; }
-  .aika-header button, .aika-header .room-return { padding: 5px 7px; font-size: .74rem; gap: 3px; }
-  .aika-header .room-return span { display: inline; }
-  .aika-controls { gap: 8px; padding-inline: 4px; }
-  .aika-segment span { min-width: 42px; padding-inline: 6px; font-size: .8rem; }
-}
-@media (max-height: 490px) and (min-width: 520px) {
-  .aika-room { min-height: 240px; }
-  .aika-header, .aika-controls { padding-block: 3px; }
-  .aika-controls { align-items: center; }
-  .aika-options legend { float: left; margin: 11px 7px 0 0; }
-  .aika-segment span { min-height: 32px; }
+.illustrated-stage[data-full-body=true] img {
+  top: 1%; width: 100%; height: calc(98% - var(--caption-inset, 0px)); object-fit: contain; object-position: center top;
 }
