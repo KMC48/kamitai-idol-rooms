@@ -1,0 +1,123 @@
+.meet-trigger, .meet-primary, .meet-secondary, .meet-mic, .meet-end, .meet-close, .meet-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 700;
+}
+.meet-trigger {
+  padding: 7px 15px;
+  border: 1px solid #edbfd4;
+  border-radius: 12px;
+  color: #342139;
+  background: #f1c6db;
+  white-space: nowrap;
+  font-size: .88rem;
+}
+.chat-head:has(> .meet-trigger) { flex-wrap: wrap; row-gap: 8px; }
+.chat-head > .meet-trigger { margin-inline-start: auto; }
+.meet-trigger:hover, .meet-primary:hover, .meet-send:hover { background: #ffdeee; }
+.meet-trigger:disabled, .meet-send:disabled { opacity: .55; }
+.meet-dialog {
+  position: fixed;
+  inset: auto max(20px, calc((100vw - 1400px) / 2)) max(22px, env(safe-area-inset-bottom)) auto;
+  width: clamp(310px, 40vw, 420px);
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #6b6782;
+  border-radius: 20px;
+  color: var(--text, #f1f5ff);
+  background: #172036;
+  box-shadow: 0 12px 50px #060b1c80;
+}
+.meet-dialog::backdrop { background: #050b1e30; }
+.meet-panel { display: grid; gap: 14px; padding: 22px; }
+.meet-header, .meet-actions, .meet-test, .meet-result-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.meet-header { align-items: flex-start; }
+.meet-idol { display: block; margin-bottom: 3px; font-size: .84rem; color: #f3c5e2; font-weight: 650; }
+.meet-header h2 { font-size: 1.46rem; line-height: 1.3; }
+.meet-header h2:focus { outline: 0; }
+.meet-close, .meet-secondary, .meet-mic, .meet-end {
+  border: 1px solid #51617d; border-radius: 10px; background: #22304a; color: #f1f5ff;
+}
+.meet-close { width: 44px; padding: 0; background: transparent; }
+.meet-close:hover, .meet-secondary:hover, .meet-mic:hover, .meet-end:hover { background: #324563; }
+.meet-durations { display: flex; gap: 10px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.meet-durations legend { padding: 0; margin-bottom: 7px; font-weight: 650; font-size: .91rem; }
+.meet-durations label { flex: 1; position: relative; text-align: center; }
+.meet-durations input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.meet-durations span {
+  display: block; padding: 10px 0; border: 1px solid #50607b; border-radius: 11px;
+  font-size: 1.65rem; font-weight: 700; line-height: 1.2;
+  font-variant-numeric: tabular-nums; color: #d0d9eb; background: #202d43; cursor: pointer;
+}
+.meet-durations small, .meet-countdown strong small { font-size: .86rem; margin-left: 3px; }
+.meet-durations input:checked + span { border-color: #f2c6df; background: #3b314b; color: #ffe0f2; box-shadow: inset 0 0 0 1px #f2c6df; }
+.meet-durations input:focus-visible + span { outline: 3px solid #b4f0ff; outline-offset: 2px; }
+.meet-note, .meet-actions > small, .meet-test > small, .meet-feedback { color: #c1cbe0; font-size: .84rem; line-height: 1.5; }
+.meet-voice-option { display: flex; align-items: center; gap: 8px; min-height: 32px; width: fit-content; font-size: .9rem; cursor: pointer; }
+.meet-voice-option input { width: 18px; height: 18px; margin: 0; accent-color: #f1c6db; }
+.meet-greeting { color: #f5d4e8; font-size: .93rem; line-height: 1.55; }
+.meet-feedback:empty { display: none; }
+.meet-feedback { color: #b6ecf2; }
+.meet-primary, .meet-send { border: 1px solid #f2cbe1; border-radius: 11px; color: #342139; background: #f1c6db; }
+.meet-primary, .meet-secondary, .meet-mic, .meet-end { padding: 8px 13px; }
+.meet-test { justify-content: flex-start; }
+.meet-test > small { max-width: 15em; }
+.meet-mic, .meet-end { font-size: .84rem; }
+.meet-mic[aria-pressed=true] { color: #fff; background: #60405a; border-color: #f1b9d6; }
+.meet-end { margin-inline-start: auto; background: transparent; }
+.meet-countdown { color: #cceff7; }
+.meet-countdown > div { display: flex; align-items: baseline; justify-content: space-between; }
+.meet-countdown strong { font-size: 1.8rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.meet-countdown span { font-size: .88rem; font-weight: 650; }
+.meet-countdown progress {
+  display: block; appearance: none; width: 100%; height: 5px; margin-top: 6px;
+  overflow: hidden; border: 0; border-radius: 5px; background: #35445e; color: currentColor;
+}
+.meet-countdown progress::-webkit-progress-bar { background: #35445e; }
+.meet-countdown progress::-webkit-progress-value { background: currentColor; }
+.meet-countdown progress::-moz-progress-bar { background: currentColor; }
+.meet-last-seconds { color: #ffc1d8; }
+.meet-transcript {
+  max-height: min(24dvh, 175px); overflow-y: auto; padding-right: 3px;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+.meet-exchange { display: grid; gap: 5px; }
+.meet-exchange + .meet-exchange { margin-top: 9px; }
+.meet-exchange p { margin: 0; font-size: .89rem; line-height: 1.5; overflow-wrap: anywhere; }
+.meet-exchange b { color: #abc0d8; font-size: .75rem; margin-right: 7px; }
+.meet-exchange p + p b { color: #f3c5e2; }
+.meet-form { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 7px; }
+.meet-form input {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px;
+  background: #101929; color: #f1f5ff; border: 1px solid #667693; border-radius: 10px;
+  font-size: 1rem;
+}
+.meet-form input::placeholder { color: #a4b2c9; }
+.meet-result-actions { flex-wrap: wrap; }
+.meet-result-actions > * { flex: 1; white-space: nowrap; font-size: .89rem; }
+@media (max-width: 720px) {
+  .meet-dialog {
+    inset: auto 8px max(8px, env(safe-area-inset-bottom), calc(var(--meet-keyboard-inset, 0px) + 6px)) 8px;
+    width: auto; max-height: min(75dvh, 530px, calc(var(--meet-visible-height, 100dvh) - 16px)); border-radius: 17px;
+  }
+  .meet-panel { padding: 15px; gap: 10px; }
+  .meet-header h2 { font-size: 1.24rem; }
+  .meet-transcript { max-height: min(16dvh, max(38px, calc(var(--meet-visible-height, 100dvh) - 255px))); }
+  .app-shell:has(.meet-dialog[open]) .stage-bar { visibility: hidden; }
+}
+@media (max-height: 460px) and (min-width: 460px) and (orientation: landscape) {
+  .meet-dialog { inset: 6px 8px auto auto; width: min(390px, 48vw); max-height: calc(100dvh - 12px); }
+  .meet-panel { padding: 12px; gap: 8px; }
+}
+@media (min-width: 460px) and (max-width: 720px) and (max-height: 460px) and (orientation: landscape) {
+  .app-shell:has(.meet-dialog[open]) .scene > .avatar-host { right: auto; width: calc(100vw - min(390px, 48vw) - 38px); }
+}

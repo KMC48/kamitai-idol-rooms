@@ -129,6 +129,10 @@ h1, h2, p { margin: 0; }
 .profile-avatar { display: block; position: relative; margin: -30px 0 12px; height: 66px; width: 66px; border-radius: 50%; border: 3px solid #182439; background: #3b5269; }
 .profile-body h2 { font-family: "Yu Mincho",serif; font-size: 1.8rem; }
 .profile-quote { margin-top: 9px; line-height: 1.7; color: #e0f1ff; }
+.profile-type { margin: 12px 0; border-inline-start: 3px solid var(--cyan); padding-inline-start: 12px; }
+.profile-type h3 { margin: 0; color: var(--cyan); font-size: .74rem; }
+.profile-type p { margin-top: 4px; color: #d9e2ee; font-size: .85rem; line-height: 1.65; }
+.profile-type p.profile-type-name { color: var(--text); font-size: 1.06rem; font-weight: 700; }
 .profile-facts { border-block: 1px solid #394964; padding: 8px 0; }
 .profile-facts > div { display: grid; grid-template-columns: minmax(6.2em, 35%) 1fr; gap: 6px; margin: 7px 0; font-size: .86rem; }
 .profile-facts dt { color: #a9b9d1; }
@@ -199,6 +203,8 @@ h1, h2, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; } }
 
 .room-navigation { display:flex; align-items:center; gap:8px; }
+.room-navigation button.profile-link { min-height:44px; padding:6px 16px; gap:7px; background:var(--cyan); color:#142437; border-color:transparent; font-size:.92rem; font-weight:700; }
+.room-navigation button.profile-link:hover { background:#fff; }
 .room-return { text-decoration:none; white-space:nowrap; }
 .room-return:focus-visible, .idol-card:focus-visible { outline:3px solid #7d77c5; outline-offset:4px; }
 .directory { color-scheme:light; min-height:100svh; color:#24263e; background:radial-gradient(ellipse at 18% 5%,#e3eaf977,transparent 48%),radial-gradient(ellipse at 82% 67%,#eae2f399,transparent 52%),#f8f8fd; }
@@ -218,6 +224,8 @@ h1, h2, p { margin: 0; }
 .idol-circle img { display:block; width:100%; height:100%; object-fit:cover; }
 .idol-caption { display:grid; justify-items:center; align-content:start; flex:1; gap:2px; padding:18px 25px 17px; text-align:center; }
 .idol-reading { font-size:.68rem; letter-spacing:.18em; color:#676b82; }
+.idol-type { display:block; margin:7px 0 0; color:#4b4a78; font-size:clamp(.8rem,1.2vw,.92rem); font-weight:700; line-height:1.45; }
+.idol-type > span { display:inline-block; max-width:100%; }
 .idol-caption strong { font:650 1.85rem/1.32 "Yu Mincho","Hiragino Mincho ProN",serif; letter-spacing:.075em; }
 .idol-quote { margin-top:7px; color:#565a73; font-size:.85rem; line-height:1.7; text-wrap:balance; }
 .idol-enter { display:flex; justify-content:center; align-items:center; gap:10px; align-self:stretch; margin:0 21px 20px; padding:11px 15px; border-radius:12px; color:white; background:#444d71; font-size:.9rem; letter-spacing:.045em; font-weight:650; }
@@ -230,7 +238,6 @@ h1, h2, p { margin: 0; }
   .room-navigation { gap:4px; }
   .room-navigation .profile-link { padding-inline:7px; gap:4px; }
 }
-@media (max-width:370px) { .room-navigation .profile-link span { font-size:.7rem; } }
 @media (prefers-reduced-motion:reduce) { .idol-card:hover { transform:none; } }
 
 .diagnosis-promo {
@@ -326,9 +333,16 @@ h1, h2, p { margin: 0; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-quote { font-size:.74rem; }
   .idol-grid:has(.idol-card:nth-child(2)) .idol-enter { margin:0 9px 10px; padding:9px 3px; font-size:.8rem; }
 }
-@media (max-width:410px) {
-  .room-navigation button.profile-link { width:34px; padding-inline:0; }
-  .room-navigation button.profile-link span { display:none; }
+@media (max-width:480px) {
+  .app-header { flex-wrap:wrap; }
+  .room-navigation { margin-inline-start:auto; }
+  .room-navigation button.profile-link { padding-inline:10px; gap:4px; font-size:.85rem; }
+  .room-navigation .room-return { min-width:44px; min-height:44px; }
+  .room-navigation .room-return span { display:none; }
+}
+@media (max-width:370px) {
+  .brand { gap:6px; }
+  .brand-whale { width:32px; height:32px; }
 }
 
 .stage-leading { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
