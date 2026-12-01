@@ -246,7 +246,9 @@ h1, h2, p { margin: 0; }
 }
 .diagnosis-copy h2 { color: #343049; font-size: clamp(1.85rem, 3.3vw, 2.8rem); line-height: 1.25; }
 .diagnosis-subtitle { margin-top: 4px; color: #64567b; font-size: clamp(.94rem, 1.6vw, 1.22rem); font-weight: 600; }
-.diagnosis-description { color: #55576d; margin-top: 20px; max-width: 28em; line-height: 1.85; }
+.diagnosis-description { color: #55576d; margin-top: 20px; line-height: 1.85; }
+.diagnosis-description span { display: inline-block; }
+.diagnosis-break-mobile { display: none; }
 .diagnosis-stores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 23px; }
 .diagnosis-store {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -266,6 +268,8 @@ h1, h2, p { margin: 0; }
 @media (max-width: 720px) {
   .diagnosis-promo { grid-template-columns: 1fr; padding: clamp(16px, 5vw, 28px); }
   .diagnosis-description { margin-top: 13px; font-size: .92rem; }
+  .diagnosis-break-mobile { display: inline; }
+  .diagnosis-break-desktop { display: none; }
   .diagnosis-stores { margin-top: 16px; }
   .diagnosis-store { flex: 1 1 auto; }
   .diagnosis-screens { max-width: 380px; }
