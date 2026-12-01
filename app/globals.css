@@ -448,3 +448,6 @@ h1, h2, p { margin: 0; }
 .illustrated-stage[data-full-body=true] img {
   top: 1%; width: 100%; height: calc(98% - var(--caption-inset, 0px)); object-fit: contain; object-position: center top;
 }
+@media (max-width: 720px) {
+  .room-aika .scene:has(.illustrated-stage[data-full-body=true]) .subtitle-copy { min-block-size: 3lh; }
+}
