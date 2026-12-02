@@ -313,6 +313,10 @@ h1, h2, p { margin: 0; }
 .room-hina :is(.mood, .focus-controls button)[aria-pressed=true] { background: #51313d; border-color: #e99da8; color: #ffedf0; }
 .room-hina .mood[aria-pressed=true] svg { color: #ffc5cc; }
 .room-hina .look-controls button[aria-pressed=true] { background: #ffd1d2; color: #42242a; }
+.room-mari { --cyan: #ffc1e6; }
+.room-mari .brand-whale { border-radius: 50%; background: #ffe6f2; border-color: #e8a8cd; }
+.room-mari .chat-symbol { background: #452838; }
+.room-mari :is(.mood, .focus-controls button)[aria-pressed=true] { background: #562c46; border-color: #e5a0c6; color: #ffedf6; }
 /* Keep the raised hand clear of the name on small stages. */
 @media (max-width:1000px) {
   :is(.room-iroha, .room-rena) .room-pane:not(.expanded) .stage-title { width:fit-content; margin-left:auto; text-align:right; }
@@ -482,3 +486,20 @@ h1, h2, p { margin: 0; }
 @media (max-width: 720px) {
   .room-aika .scene:has(.illustrated-stage[data-full-body=true]) .subtitle-copy { min-block-size: 3lh; }
 }
+
+.room-riko { --cyan: #ffbed2; }
+.room-riko .brand-whale { border-radius: 50%; background: #fff1f4; border-color: #d7a6b9; }
+.room-riko .chat-symbol { background: #2e4a7d; }
+.room-riko :is(.mood, .focus-controls button)[aria-pressed=true] { background: #283d63; border-color: #eaa7bc; color: #fff4f8; }
+.room-riko .mood[aria-pressed=true] svg { color: #ffbed2; }
+.room-riko .look-controls button[aria-pressed=true] { background: #ffd3e1; color: #273957; }
+.chat-mic { position: relative; }
+.chat-mic button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #72839b; border-radius: 8px; background: #293a54; color: #fff; }
+.chat-mic button[aria-pressed=true] { color: #23324a; background: #ffbed2; }
+.chat-mic-status { position: absolute; z-index: 4; right: 0; bottom: calc(100% + 7px); width: max-content; max-width: min(245px, 65vw); padding: 7px 10px; border-radius: 6px; background: #152238; color: #fff; font-size: .83rem; }
+
+.room-ema { --cyan: #eebbc5; }
+.room-ema .brand-whale { border-radius: 50%; background: #f5eeeb; border-color: #b88c9a; }
+.room-ema .chat-symbol { background: #472e3b; }
+.room-ema :is(.mood, .focus-controls button)[aria-pressed=true] { background: #602e41; border-color: #dcadb8; color: #fff4f1; }
+.room-ema .look-controls button[aria-pressed=true] { background: #f2d6dc; color: #442333; }
