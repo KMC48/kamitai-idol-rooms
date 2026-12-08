@@ -585,6 +585,9 @@ h1, h2, p { margin: 0; }
 @container (max-width: 600px) {
   .stage-looks { display: none; }
   .stage-look-select { display: block; max-width: min(34cqw, 155px); min-height: 38px; font-size: .83rem; }
+  .room-mari .stage-looks { display: flex; }
+  .room-mari .stage-looks button { min-height: 38px; padding-inline: 8px; font-size: .8rem; }
+  .room-mari .stage-look-select { display: none; }
 }
 @media (max-width: 1050px) {
   .stage-caption .subtitles { font-size: 16px; }
