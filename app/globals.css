@@ -137,6 +137,15 @@ h1, h2, p { margin: 0; }
 .similar-ranking li strong, .similar-ranking li small { display: block; overflow-wrap: anywhere; }
 .similar-ranking li strong { font-size: .88rem; }
 .similar-ranking li small { margin-top: 2px; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.rank-person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 4px; }
+.rank-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.rank-links a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; min-width: 44px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-light); color: var(--cyan); font-size: .8rem; font-weight: 600; text-decoration: none; }
+.rank-links a:hover { border-color: var(--cyan); text-decoration: underline; }
+.rank-links a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.rank-links .link-owner { font-size: .72rem; color: var(--muted); }
+@media (max-width: 720px), (pointer: coarse) {
+  .rank-links a { min-height: 44px; }
+}
 .stage-open { overflow: hidden; }
 .profile-dialog { border: 1px solid #627692; border-radius: 18px; padding: 0; width: min(440px, 92vw); max-height: 90dvh; color: var(--text); background: #182439; box-shadow: 0 25px 90px #0008; overflow: auto; }
 .profile-dialog::backdrop { background: #060c19c7; backdrop-filter: blur(5px); }
@@ -561,32 +570,38 @@ h1, h2, p { margin: 0; }
   line-height: 1.85;
 }
 .stage-caption .subtitle-copy {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  letter-spacing: .02em;
   max-height: min(9.25em, 22svh);
   overflow-y: auto;
   pointer-events: auto;
 }
 .stage-caption h1 { margin: 0; font-size: .83rem; font-weight: 650; line-height: 1.4; color: var(--cyan); }
 .stage-caption > small { display: block; margin: 8px 3px 0; color: var(--text); text-shadow: 0 1px 3px #101b30; font-size: .7rem; }
-.conversation-start, .stage-end { width: fit-content; display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 36px; border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; background: var(--cyan); color: var(--panel); font-weight: 650; pointer-events: auto; }
 .expanded .stage-caption { width: min(790px, calc(100% - 32px)); left: 50%; right: auto; transform: translateX(-50%); bottom: var(--room-floor); }
 .expanded:has(.stage-composer) .stage-caption { bottom: calc(var(--room-floor) + 58px); }
 .stage-composer { position: absolute; z-index: 4; display: flex; gap: 6px; width: min(790px, calc(100% - 24px)); bottom: var(--room-floor); left: 50%; transform: translateX(-50%); }
 .stage-composer .focus-chat-form { position: static; transform: none; flex: 1; width: auto; min-width: 0; }
-.stage-end { background: var(--panel-light); color: var(--text); border-radius: 10px; }
 @container (max-width: 600px) {
   .stage-looks { display: none; }
   .stage-look-select { display: block; max-width: min(34cqw, 155px); min-height: 38px; font-size: .83rem; }
+}
+@media (max-width: 1050px) {
+  .stage-caption .subtitles { font-size: 16px; }
+}
+@media (max-width: 740px) {
+  .stage-caption .subtitles { font-size: 14px; line-height: 1.8; }
 }
 @media (max-width: 720px) {
   .workspace { height: auto; grid-template-rows: auto auto; }
   .room-pane:not(.expanded) .scene { height: clamp(435px, 65svh, 590px); }
   .stage-bar, .expanded .stage-bar { gap: 4px; }
   .stage-tools, .stage-leading { gap: 4px; }
-  .stage-caption .subtitles { min-height: 108px; padding: 11px 14px 12px; font-size: 16px; line-height: 1.75; }
+  .stage-caption .subtitles { min-height: 108px; padding: 11px 14px 12px; }
 }
 @media (max-height: 540px) {
   .room-pane.expanded .stage-caption { max-height: 38%; overflow: auto; }
-  .expanded .stage-caption .subtitles { min-height: 0; padding: 8px 12px; font-size: 15px; line-height: 1.5; }
+  .expanded .stage-caption .subtitles { min-height: 0; padding: 8px 12px; font-size: 14px; line-height: 1.45; }
   .expanded .stage-caption .subtitle-copy { max-height: 3lh; }
   .stage-leading .room-display-popup, .expression-selector .expression-options { max-height: calc(100dvh - 112px); }
 }
