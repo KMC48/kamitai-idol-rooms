@@ -110,6 +110,9 @@ h1, h2, p { margin: 0; }
 .topic-options { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 1px; }
 .topic-options button { padding: 5px 10px; font-size: .82rem; border: 1px solid #43536c; background: #1e2b40; color: #e0eaf5; border-radius: 20px; }
 .topic-options button:hover { background: #2e4159; border-color: #9bbace; }
+.topic-options.scene-answers { gap:8px; }
+.topic-options.scene-answers button { min-height:36px; background:#382538; border-color:#ab6987; color:#fff4fb; padding:6px 14px; }
+.topic-options.scene-answers button:hover, .topic-options.scene-answers button:focus-visible { background:#5b3450; border-color:#ffc4dd; }
 .message-form { margin-top: 11px; display: flex; align-items: center; gap: 7px; padding: 5px; border: 1px solid #586a84; border-radius: 12px; background: #0b1425; }
 .message-form:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 1px #a6e6f439; }
 .message-form input { flex: 1; min-width: 0; color: var(--text); border: 0; outline: 0; background: transparent; height: 34px; padding-left: 8px; font-size: 1rem; }
@@ -644,19 +647,19 @@ h1, h2, p { margin: 0; }
 .result-picks svg{margin-left:auto;color:#f8c9da;flex-shrink:0}
 .result-note{text-align:center;color:#565e79;font-size:.83rem}
 .chat-pane .compact-switch,.compact-name{display:none}
-:where(.room-aika,.room-rui,.room-rena) .meet-last-seconds progress{accent-color:#ff9cbc}
+.meet-last-seconds progress{accent-color:#ff9cbc}
 .meet-panel .meet-greeting{line-height:1.65}
 .chat-scroll{scroll-padding-bottom:14px}
 @media (max-width:720px){
  .result-picks{grid-template-columns:1fr;gap:10px;margin-top:18px}
  .result-picks a{padding:11px;gap:11px}
  .result-picks img{width:52px;height:52px}
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head:has(> .meet-trigger){flex-wrap:nowrap;gap:6px;padding:10px 11px}
- :where(.room-aika,.room-rui,.room-rena) .chat-head .chat-symbol{display:none}
- :where(.room-aika,.room-rui,.room-rena) .chat-head h2{font-size:.92rem;overflow-wrap:anywhere}
- :where(.room-aika,.room-rui,.room-rena) .chat-head .section-kicker {font-size:.58rem;letter-spacing:.09em}
+ .app-shell .chat-head:has(> .meet-trigger){flex-wrap:nowrap;gap:6px;padding:10px 11px}
+ .chat-head .chat-symbol{display:none}
+ .chat-head h2{font-size:.92rem;overflow-wrap:anywhere}
+ .chat-head .section-kicker {font-size:.58rem;letter-spacing:.09em}
  .chat-pane .compact-switch{display:inline-flex;margin-left:auto;white-space:nowrap;font-size:.78rem;min-height:40px;padding:5px 9px;flex-shrink:0}
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head>.meet-trigger{font-size:.78rem;min-height:40px;padding:6px 10px;gap:4px;margin-left:0}
+ .app-shell .chat-head>.meet-trigger{font-size:.78rem;min-height:40px;padding:6px 10px;gap:4px;margin-left:0}
  .app-shell .meet-trigger svg{width:16px}
  .compact-talk .workspace{height:var(--available,100dvh);min-height:320px;grid-template-columns:minmax(0,1fr);
  grid-template-rows:minmax(128px,44%) minmax(0,1fr);gap:8px;margin:6px 0;padding-bottom:max(5px,env(safe-area-inset-bottom))}
@@ -685,10 +688,10 @@ h1, h2, p { margin: 0; }
  .compact-talk .chat-head .compact-switch{color:var(--cyan)}
 }
 @media(max-width:365px){
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head:has(> .meet-trigger){padding:8px 6px;gap:4px}
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head h2{font-size:.81rem}
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head .meet-trigger svg{display:none}
- .app-shell:where(.room-aika,.room-rui,.room-rena) .chat-head>.meet-trigger,.chat-pane .compact-switch{padding:5px 6px;font-size:.73rem}
+ .app-shell .chat-head:has(> .meet-trigger){padding:8px 6px;gap:4px}
+ .app-shell .chat-head h2{font-size:.81rem}
+ .app-shell .chat-head .meet-trigger svg{display:none}
+ .app-shell .chat-head>.meet-trigger,.chat-pane .compact-switch{padding:5px 6px;font-size:.73rem}
 }
 .compact-caption{display:none}
 @media(max-width:720px){
@@ -711,7 +714,3 @@ h1, h2, p { margin: 0; }
 .directory-actions .find-result{margin:0}
 @media(max-width:440px){.directory-actions .find-result{padding:6px 9px;font-size:.79rem;gap:4px}.directory-actions{gap:6px}}
 @media(max-width:358px){.directory-actions .find-result{font-size:.73rem;padding:6px}.directory-actions .find-result:first-child svg{display:none}}
-
-.room-rena .topic-options.scene-answers { gap:8px; }
-.room-rena .topic-options.scene-answers button { min-height:36px; background:#382538; border-color:#ab6987; color:#fff4fb; padding:6px 14px; }
-.room-rena .topic-options.scene-answers button:hover, .topic-options.scene-answers button:focus-visible { background:#5b3450; border-color:#ffc4dd; }
